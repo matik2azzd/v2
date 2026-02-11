@@ -1,41 +1,214 @@
 --!strict
--- ARSENAL UNIVERSAL | ESP + AIM + BULLET TRACERS + PURPLE GLOW UI
--- Standalone executor script
+-- ARSENAL UNIVERSAL internal entrypoint
+-- Uses ConfigModule, LogicModule, and UIModule as internal modules.
 
--- =========================================================
---  SERVICES & BASIC SETUP
--- =========================================================
-local Players          = game:GetService("Players")
-local RunService       = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
-local TweenService     = game:GetService("TweenService")
-local Lighting         = game:GetService("Lighting")
+local Players = game:GetService("Players")
 
 local LocalPlayer = Players.LocalPlayer
-local Camera      = workspace.CurrentCamera
 
--- Executor-safe GUI parent
-local function GetGuiParent()
-    local ok, parent = pcall(function()
-        return (gethui and gethui()) or game:GetService("CoreGui")
-    end)
+-- Executor‑safe GUI parent (works both in Studio and exploit)
+local function getGuiParent(): Instance
+	local ok, parent = pcall(function()
+		local anyGetHui = (gethui :: any)?
+		if typeof(anyGetHui) == "function" then
+			return anyGetHui()
+		end
+		return game:GetService("CoreGui")
+	end)
 
-    if ok and parent then
-        return parent
-    end
+	if ok and parent then
+		return parent
+	end
 
-    return LocalPlayer:WaitForChild("PlayerGui")
+	return LocalPlayer:WaitForChild("PlayerGui")
 end
 
-local GuiParent = GetGuiParent()
+local GuiParent = getGuiParent()
 
--- Destroy old UI if re-executed
+-- Destroy old UI if re‑executed
 do
-    local old = GuiParent:FindFirstChild("ArsenalUniversalUI")
-    if old then
-        old:Destroy()
-    end
+	local old = GuiParent:FindFirstChild("ArsenalUniversalUI")
+	if old then
+		old:Destroy()
+	end
 end
+
+local Config = require(script:WaitForChild("ConfigModule"))
+local Logic = require(script:WaitForChild("LogicModule"))
+local UI = require(script:WaitForChild("UIModule"))
+
+-- Loader
+local loader = UI.ShowLoader(GuiParent, "ARSENAL UNIVERSAL")
+task.wait(0.3); loader.Update("Loading ESP engine...", 0.25)
+task.wait(0.3); loader.Update("Attaching to Arsenal...", 0.5)
+task.wait(0.3); loader.Update("Booting UI engine...", 0.75)
+task.wait(0.3); loader.Update("Finalizing visuals...", 1.0)
+task.wait(0.3); loader.Close()
+
+-- Core features (aimbot, ESP, bullet tracers)
+Logic.InitAll()
+
+-- Main menu UI
+UI.BuildUI(GuiParent)
+
+--!strict
+-- ARSENAL UNIVERSAL internal entrypoint
+-- Uses ConfigModule, LogicModule, and UIModule as internal modules.
+
+local Players = game:GetService("Players")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- Executor‑safe GUI parent (works both in Studio and exploit)
+local function getGuiParent(): Instance
+	local ok, parent = pcall(function()
+		local anyGetHui = (gethui :: any)?
+		if typeof(anyGetHui) == "function" then
+			return anyGetHui()
+		end
+		return game:GetService("CoreGui")
+	end)
+
+	if ok and parent then
+		return parent
+	end
+
+	return LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local GuiParent = getGuiParent()
+
+-- Destroy old UI if re‑executed
+do
+	local old = GuiParent:FindFirstChild("ArsenalUniversalUI")
+	if old then
+		old:Destroy()
+	end
+end
+
+local Config = require(script:WaitForChild("ConfigModule"))
+local Logic = require(script:WaitForChild("LogicModule"))
+local UI = require(script:WaitForChild("UIModule"))
+
+-- Loader
+local loader = UI.ShowLoader(GuiParent, "ARSENAL UNIVERSAL")
+task.wait(0.3); loader.Update("Loading ESP engine...", 0.25)
+task.wait(0.3); loader.Update("Attaching to Arsenal...", 0.5)
+task.wait(0.3); loader.Update("Booting UI engine...", 0.75)
+task.wait(0.3); loader.Update("Finalizing visuals...", 1.0)
+task.wait(0.3); loader.Close()
+
+-- Core features (aimbot, ESP, bullet tracers)
+Logic.InitAll()
+
+-- Main menu UI
+UI.BuildUI(GuiParent)
+
+--!strict
+-- ARSENAL UNIVERSAL internal entrypoint
+-- Uses ConfigModule, LogicModule, and UIModule as internal modules.
+
+local Players = game:GetService("Players")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- Executor‑safe GUI parent (works both in Studio and exploit)
+local function getGuiParent(): Instance
+	local ok, parent = pcall(function()
+		local anyGetHui = (gethui :: any)?
+		if typeof(anyGetHui) == "function" then
+			return anyGetHui()
+		end
+		return game:GetService("CoreGui")
+	end)
+
+	if ok and parent then
+		return parent
+	end
+
+	return LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local GuiParent = getGuiParent()
+
+-- Destroy old UI if re‑executed
+do
+	local old = GuiParent:FindFirstChild("ArsenalUniversalUI")
+	if old then
+		old:Destroy()
+	end
+end
+
+local Config = require(script:WaitForChild("ConfigModule"))
+local Logic = require(script:WaitForChild("LogicModule"))
+local UI = require(script:WaitForChild("UIModule"))
+
+-- Loader
+local loader = UI.ShowLoader(GuiParent, "ARSENAL UNIVERSAL")
+task.wait(0.3); loader.Update("Loading ESP engine...", 0.25)
+task.wait(0.3); loader.Update("Attaching to Arsenal...", 0.5)
+task.wait(0.3); loader.Update("Booting UI engine...", 0.75)
+task.wait(0.3); loader.Update("Finalizing visuals...", 1.0)
+task.wait(0.3); loader.Close()
+
+-- Core features (aimbot, ESP, bullet tracers)
+Logic.InitAll()
+
+-- Main menu UI
+UI.BuildUI(GuiParent)
+
+--!strict
+-- ARSENAL UNIVERSAL internal entrypoint
+-- Uses ConfigModule, LogicModule, and UIModule as internal modules.
+
+local Players = game:GetService("Players")
+
+local LocalPlayer = Players.LocalPlayer
+
+-- Executor‑safe GUI parent (works both in Studio and exploit)
+local function getGuiParent(): Instance
+	local ok, parent = pcall(function()
+		local anyGetHui = (gethui :: any)?
+		if typeof(anyGetHui) == "function" then
+			return anyGetHui()
+		end
+		return game:GetService("CoreGui")
+	end)
+
+	if ok and parent then
+		return parent
+	end
+
+	return LocalPlayer:WaitForChild("PlayerGui")
+end
+
+local GuiParent = getGuiParent()
+
+-- Destroy old UI if re‑executed
+do
+	local old = GuiParent:FindFirstChild("ArsenalUniversalUI")
+	if old then
+		old:Destroy()
+	end
+end
+
+local Config = require(script:WaitForChild("ConfigModule"))
+local Logic = require(script:WaitForChild("LogicModule"))
+local UI = require(script:WaitForChild("UIModule"))
+
+-- Loader
+local loader = UI.ShowLoader(GuiParent, "ARSENAL UNIVERSAL")
+task.wait(0.3); loader.Update("Loading ESP engine...", 0.25)
+task.wait(0.3); loader.Update("Attaching to Arsenal...", 0.5)
+task.wait(0.3); loader.Update("Booting UI engine...", 0.75)
+task.wait(0.3); loader.Update("Finalizing visuals...", 1.0)
+task.wait(0.3); loader.Close()
+
+-- Core features
+Logic.InitAll()
+
+-- Main menu
+UI.BuildUI(GuiParent)
 
 -- =========================================================
 --  SETTINGS & THEMES
